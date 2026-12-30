@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>MediaVault — Your Library</title>
+</head>
+<body>
+
+<!-- ===== PREMIUM GLASS NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-mark" aria-hidden="true">M</div>
+    <div class="nav-logo">MediaVault</div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-item active" href="#home">
+      <span class="nav-icon" aria-hidden="true">🏠</span>
+      <span>Home</span>
+      <span class="nav-indicator"></span>
+    </a>
+    <a class="nav-item" href="#library">
+      <span class="nav-icon" aria-hidden="true">📚</span>
+      <span>Library</span>
+      <span class="nav-indicator"></span>
+    </a>
+    <a class="nav-item" href="/stats.html">
+      <span class="nav-icon" aria-hidden="true">📊</span>
+      <span>Statistics</span>
+      <span class="nav-indicator"></span>
+    </a>
+    <a class="nav-item" href="#" id="theme-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="theme-dropdown">
+      <span class="nav-icon" aria-hidden="true">🎨</span>
+      <span>Appearance</span>
+      <span class="nav-indicator"></span>
+    </a>
+      <div class="nav-user-wrapper" id="nav-user-wrapper" role="button" tabindex="0" aria-label="Change profile avatar">
+      <span class="nav-avatar" id="nav-avatar" aria-hidden="true"></span>
+      <span id="nav-user" class="nav-user"></span>
+    </div>
+    <a class="nav-item" href="#" id="logout-btn">
+      <span class="nav-icon" aria-hidden="true">🚪</span>
+      <span>Logout</span>
+      <span class="nav-indicator"></span>
+    </a>
+    <a class="nav-item" href="https://github.com/studywithprit-cloud/mediavault-preview" target="_blank" rel="noopener noreferrer">
+      <span class="nav-icon" aria-hidden="true">🐙</span>
+      <span>GitHub</span>
+      <span class="nav-indicator"></span>
+    </a>
+    <a class="nav-item" href="/login.html" id="login-link">Login</a>
+    <a class="nav-item" href="/register.html" id="register-link">Sign up</a>
+  </div>
+  <div class="nav-glow"></div>
+</nav>
+
+<!-- Theme Dropdown -->
+<section id="theme-dropdown" class="theme-dropdown" role="radiogroup" aria-label="Choose appearance" aria-labelledby="theme-picker-title">
+  <div class="theme-picker-heading"><span id="theme-picker-title">Appearance</span><small>Choose a color mood</small></div>
+  <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="animeNight"><span class="theme-preview anime-night"></span><span class="theme-copy"><span class="theme-name">Anime Night</span><small>Violet · deep slate</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="kdramaMood"><span class="theme-preview kdrama-mood"></span><span class="theme-copy"><span class="theme-name">K-Drama Mood</span><small>Soft rose · charcoal</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="cinemaMode"><span class="theme-preview cinema-mode"></span><span class="theme-copy"><span class="theme-name">Cinema Mode</span><small>Warm gold · graphite</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="cyberpunk"><span class="theme-preview cyberpunk"></span><span class="theme-copy"><span class="theme-name">Cyberpunk</span><small>Cool cyan · neon lilac</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+  <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="minimal"><span class="theme-preview minimal"></span><span class="theme-copy"><span class="theme-name">Minimal</span><small>Muted teal · soft black</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="page-container">
+
+  <aside class="public-preview-banner" id="public-preview-banner" hidden>
+    <span><strong>Public preview</strong> · Explore sample titles and features. Sign in to sync your own watch history.</span>
+    <a href="/register.html">Create an account</a>
+  </aside>
+
+  <!-- BENTO DASHBOARD: HERO + SIDEBAR -->
+  <header class="bento-dashboard">
+
+    <!-- CINEMATIC FEATURED HERO -->
+    <section class="hero-panel category-anime" id="home">
+      <div class="hero-background hero-background-back"></div>
+      <div class="hero-background hero-background-front visible"></div>
+
+      <!-- Floating poster -->
+      <div class="hero-poster" id="hero-poster">
+        <div class="hero-poster-img"></div>
+        <div class="hero-poster-shine"></div>
+        <div class="hero-poster-reflection"></div>
+        <div class="hero-poster-ring"></div>
+      </div>
+
+      <div class="hero-overlay">
+        <!-- Top badge row -->
+        <div class="hero-top-row">
+          <span class="featured-badge"><span class="featured-live-dot" aria-hidden="true"></span><span>PICKED FOR YOU</span><span class="featured-index" id="featured-index">01 / 03</span></span>
+          <span class="hero-tag" id="featured-category">Anime</span>
+        </div>
+
+        <!-- Title -->
+        <h1 id="featured-title">Northbound Echo</h1>
+
+        <!-- Description -->
+        <p id="featured-desc">One last signal reaches a silent railway.</p>
+
+        <!-- Meta row: IMDb, Rating, Duration, Episodes -->
+        <div class="hero-meta">
+          <span class="hero-meta-item imdb-badge">
+            <span class="imdb-logo">IMDb</span>
+            <span id="featured-imdb">8.9</span>
+          </span>
+          <span id="featured-rating">★★★★★ 9.7</span>
+          <span id="featured-duration">2h 49m</span>
+          <span id="featured-episodes">24 Episodes</span>
+        </div>
+
+        <!-- Genres & Studio row -->
+        <div class="hero-chips" id="featured-genres">
+          <span class="genre-chip">Action</span>
+          <span class="genre-chip">Fantasy</span>
+        </div>
+
+        <div class="hero-studio-row">
+          <span class="studio-label">Studio</span>
+          <span id="featured-studio">Demo catalog</span>
+          <span class="status-dot" id="featured-status"></span>
+          <span id="featured-status-label">Airing</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="hero-actions">
+          <button class="hero-btn hero-btn-primary" id="featured-button">▶ Continue</button>
+          <button class="hero-btn hero-btn-secondary" id="trailer-btn">▶ Trailer</button>
+          <button class="hero-btn hero-btn-tertiary" id="mylist-btn">+ My List</button>
+          <button class="hero-btn hero-btn-icon" id="bookmark-btn" type="button" aria-label="Bookmark featured title" aria-pressed="false">🔖</button>
+        </div>
+
+      </div>
+
+      <!-- Hero lighting overlay -->
+      <div class="hero-lighting"></div>
+    </section>
+
+    <!-- GLASS SIDEBAR WIDGETS -->
+    <aside class="side-widgets">
+
+      <div class="widget profile-widget glass-widget" id="profile-widget">
+        <div class="widget-shine"></div>
+        <div class="profile-avatar-container" id="profile-avatar-btn" role="button" tabindex="0" aria-label="Change profile avatar">
+          <div class="profile-avatar-img" id="profile-avatar-display"></div>
+          <span class="profile-avatar-edit-badge" aria-hidden="true">✎</span>
+        </div>
+        <h3>Welcome Back</h3>
+        <p id="profile-user"></p>
+        <button class="change-avatar-btn" id="change-avatar-btn" type="button">Change Avatar</button>
+        <div class="widget-progress-ring"></div>
+      </div>
+        <h3>Welcome Back</h3>
+        <p id="profile-user"></p>
+        <div class="widget-progress-ring"></div>
+      </div>
+
+      <div class="widget clock-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="clock-face">
+          <h1 id="clock">20:48</h1>
+          <p id="date">Tuesday</p>
+        </div>
+      </div>
+
+      <div class="widget weather-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="weather-icon">🌙</div>
+        <div class="weather-info">
+          <p class="weather-temp">22°C</p>
+          <p class="weather-desc">Clear Night</p>
+        </div>
+      </div>
+
+      <div class="widget streak-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="streak-icon">🔥</div>
+        <div class="streak-info">
+          <p class="streak-count" id="current-streak">0</p>
+          <p class="streak-label">Day Streak</p>
+        </div>
+      </div>
+
+      <div class="widget goal-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="goal-icon">🎯</div>
+        <div class="goal-info">
+          <p class="goal-text" id="watch-goal">0 / 100 episodes</p>
+          <p class="goal-label">Monthly Goal</p>
+          <div class="goal-bar">
+            <div class="goal-bar-fill" id="goal-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget music-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="music-icon">🎵</div>
+        <div class="music-info">
+          <p class="music-song">Now Playing</p>
+          <p class="music-artist">Select a track</p>
+        </div>
+        <div class="music-wave">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="widget status-widget glass-widget">
+        <div class="widget-shine"></div>
+        <div class="status-header">
+          <span class="status-dot-green"></span>
+          <h3>System</h3>
+        </div>
+        <p id="system-status">All systems nominal</p>
+      </div>
+
+      <div class="widget storage-widget glass-widget">
+        <div class="widget-shine"></div>
+        <h3>Storage</h3>
+        <p id="storage-used">12.8 GB of 256 GB</p>
+      </div>
+
+      <div class="widget activity-widget glass-widget">
+        <div class="widget-shine"></div>
+        <h3>Recent</h3>
+        <p id="recent-activity">Last synced with library.</p>
+      </div>
+
+    </aside>
+
+  </header>
+
+  <blockquote class="daily-quote">
+    <span class="daily-quote-mark" aria-hidden="true">✦</span>
+    <p id="quote-text">Pick something new for the weekend.</p>
+  </blockquote>
+
+  <!-- QUICK ACCESS DOCK -->
+  <section class="quick-access-dock">
+    <div class="quick-card" data-filter="Anime">
+      <span class="quick-icon">📺</span>
+      <span>Anime</span>
+    </div>
+    <div class="quick-card" data-filter="Movies">
+      <span class="quick-icon">🎬</span>
+      <span>Movies</span>
+    </div>
+    <div class="quick-card" data-filter="K-Drama">
+      <span class="quick-icon">🇰🇷</span>
+      <span>K-Drama</span>
+    </div>
+    <div class="quick-card" data-filter="TV">
+      <span class="quick-icon">📺</span>
+      <span>TV</span>
+    </div>
+    <div class="quick-card" data-filter="Manga">
+      <span class="quick-icon">📚</span>
+      <span>Manga</span>
+    </div>
+    <div class="quick-card" data-filter="Music">
+      <span class="quick-icon">🎵</span>
+      <span>Music</span>
+    </div>
+    <div class="quick-card" data-filter="Games">
+      <span class="quick-icon">🎮</span>
+      <span>Games</span>
+    </div>
+    <div class="quick-card" data-filter="Novels">
+      <span class="quick-icon">📖</span>
+      <span>Novels</span>
+    </div>
+  </section>
+
+  <div class="section-heading stats-section-heading">
+    <div>
+      <p class="section-kicker">YOUR MEDIA JOURNAL</p>
+      <h2 class="section-title">At a glance</h2>
+    </div>
+  </div>
+
+  <!-- WATCH STATISTICS -->
+  <section id="stats">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-content">
+        <span class="stat-label">Titles Logged</span>
+        <h2 class="stat-counter" id="anime-count">0</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏱</div>
+      <div class="stat-content">
+        <span class="stat-label">Hours Watched</span>
+        <h2 class="stat-counter" id="hours-watched">0</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎞</div>
+      <div class="stat-content">
+        <span class="stat-label">Total Episodes</span>
+        <h2 class="stat-counter" id="total-episodes">0</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-content">
+        <span class="stat-label">Current Streak</span>
+        <h2 class="stat-counter" id="streak-count">0</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-content">
+        <span class="stat-label">Completion</span>
+        <h2 class="stat-counter" id="completion-pct">0%</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-content">
+        <span class="stat-label">Weekly Goal</span>
+        <h2 class="stat-counter" id="weekly-goal">0 / 10</h2>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎭</div>
+      <div class="stat-content">
+        <span class="stat-label">Favorite Genre</span>
+        <h2 class="stat-counter" id="fav-genre">—</h2>
+      </div>
+    </div>
+  </section>
+
+  <div id="error-message" role="alert" aria-live="assertive"></div>
+  <section id="watch-sync" hidden aria-label="Watch history sync">
+    <p id="watch-sync-message" role="status"></p>
+    <button type="button" class="library-add-button" id="watch-sync-retry">Retry sync</button>
+    <button type="button" class="library-add-button" id="watch-sync-discard" hidden>Discard blocked change</button>
+  </section>
+
+  <div id="loader">
+    <div class="reel-spinner" aria-hidden="true"></div>
+    <span>Rolling film…</span>
+  </div>
+
+  <!-- CONTINUE WATCHING -->
+  <div class="section-heading">
+    <div>
+      <p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p>
+      <h2 class="section-title">Continue watching</h2>
+    </div>
+  </div>
+  <div class="continue-carousel-wrapper">
+    <button class="carousel-arrow carousel-arrow-left" id="carousel-prev" aria-label="Previous">⟨</button>
+    <div id="continue-watching"></div>
+    <button class="carousel-arrow carousel-arrow-right" id="carousel-next" aria-label="Next">⟩</button>
+  </div>
+
+  <section class="library-section" id="library">
+    <div class="library-heading">
+      <div>
+        <p class="section-kicker">YOUR COLLECTION</p>
+        <h2 class="section-title">Watch history</h2>
+      </div>
+      <div class="library-actions">
+      <button class="library-add-button" id="add-media-btn" type="button">+ Add title</button>
+      <label class="library-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search your library" aria-label="Search your library" autocomplete="off" />
+      </label>
+      </div>
+    </div>
+
+    <section id="filters" aria-label="Filter watch history">
+      <button class="filter-btn active" type="button" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Anime</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Movies</button>
+      <button class="filter-btn" type="button" aria-pressed="false">TV</button>
+      <button class="filter-btn" type="button" aria-pressed="false">K-Drama</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Manga</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Manhwa</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Light Novel</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Visual Novel</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Music</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Figure</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Character</button>
+      <button class="filter-btn" type="button" aria-pressed="false">Media</button>
+    </section>
+
+    <div class="library-toolbar">
+      <label>Status<select id="status-filter" aria-label="Filter by status"><option>All statuses</option><option>Plan to watch</option><option>Watching</option><option>Completed</option><option>Paused</option><option>Dropped</option></select></label>
+      <label>Sort by<select id="library-sort" aria-label="Sort library"><option value="updated">Recently updated</option><option value="rating">Highest rating</option><option value="title">Title A–Z</option></select></label>
+    </div>
+    <details id="list-import" class="list-import">
+      <summary>Import a tracker list</summary>
+      <div id="list-import-auth" class="list-import-body" hidden>Sign in to import a list into your account. <a href="/login.html">Sign in</a></div>
+      <div id="list-import-form" class="list-import-body">
+        <p>Import a CSV, JSON, or XML export from one of these trackers (up to 100 titles and 5 MB per import). The file is read in your browser; only the titles and list details you import are sent to MediaVault. This is a one-way import and does not change the source account.</p>
+        <div class="list-import-controls">
+          <label>Source<select id="list-import-source">
+            <option value="myanimelist">MyAnimeList</option><option value="anilist">AniList</option><option value="mangabaka">MangaBaka</option><option value="comicktracker">ComicK</option><option value="bakaupdates">Baka-Updates</option><option value="anidb">AniDB</option><option value="kuroiru">Kuroiru</option><option value="myfigurecollection">MyFigureCollection</option><option value="vndbwiki">Visual Novel DB</option><option value="vnclubdb">VN Club</option><option value="novilist">NoviList</option><option value="novelupdates">NovelUpdates</option><option value="ranobedb">RanobeDB</option><option value="vocadb">VocaDB</option><option value="animeplanet">AnimePlanet</option><option value="simkl">SIMKL</option><option value="mydramalist">MyDramaList</option><option value="kenmei">Kenmei</option><option value="vgmdb">VGMdb</option><option value="kitsu">Kitsu</option><option value="pornhwadb">Pornhwa Database</option><option value="mymangaindex">MyMangaIndex</option><option value="konsumr">konsumr</option><option value="mywaifulist">MyWaifuList</option>
+          </select></label>
+          <label>Export file<input id="list-import-file" type="file" accept=".csv,.json,.xml,text/csv,application/json,application/xml,text/xml" /></label>
+        </div>
+        <p id="list-import-status" class="list-import-status" role="status" aria-live="polite"></p>
+        <ul id="list-import-preview" class="list-import-preview" hidden></ul>
+        <button id="list-import-submit" class="list-import-submit" type="button" disabled>Import titles</button>
+      </div>
+    </details>
+    <section class="recommendation-panel" aria-labelledby="recommendation-title">
+      <div class="recommendation-heading"><div><p class="section-kicker">BASED ON YOUR TASTE</p><h3 id="recommendation-title">Picked for you</h3></div><button id="refresh-recommendations" type="button">Refresh</button></div>
+      <form id="ai-recommendation-form" class="ai-recommendation-form">
+        <label class="visually-hidden" for="recommendation-query">Ask for a recommendation</label>
+        <input id="recommendation-query" type="text" maxlength="240" placeholder="Try “a tense thriller under two hours” (optional)" autocomplete="off">
+        <button id="ask-recommendations" type="submit">✦ Ask AI</button>
+      </form>
+      <p class="recommendation-privacy">OpenAI receives your titles, genres, ratings, statuses, and this request. Personal notes and watch links stay private.</p>
+      <p id="recommendation-status" class="recommendation-status" aria-live="polite"></p>
+      <div id="recommendations-list" class="recommendations-list" aria-live="polite"><p>Finding picks from your library…</p></div>
+    </section>
+
+    <section id="anime-list"></section>
+  </section>
+
+</div>
+
+<!-- COMMAND PALETTE -->
+<div id="command-palette" class="command-palette">
+  <div class="command-palette-content">
+    <div class="command-input-wrapper">
+      <span class="command-prompt">/</span>
+      <input id="command-input" type="text" placeholder="Type a command..." autocomplete="off" />
+    </div>
+    <div class="command-list">
+      <div class="command-item" data-command="/watching">
+        <span class="command-icon">📺</span>
+        <span class="command-name">/watching</span>
+        <span class="command-desc">Continue watching</span>
+      </div>
+      <div class="command-item" data-command="/stats">
+        <span class="command-icon">📊</span>
+        <span class="command-name">/stats</span>
+        <span class="command-desc">View statistics</span>
+      </div>
+      <div class="command-item" data-command="/library">
+        <span class="command-icon">📚</span>
+        <span class="command-name">/library</span>
+        <span class="command-desc">Browse library</span>
+      </div>
+      <div class="command-item" data-command="/random">
+        <span class="command-icon">🎲</span>
+        <span class="command-name">/random</span>
+        <span class="command-desc">Random pick</span>
+      </div>
+      <div class="command-item" data-command="/theme">
+        <span class="command-icon">🎨</span>
+        <span class="command-name">/theme</span>
+        <span class="command-desc">Change theme</span>
+      </div>
+      <div class="command-item" data-command="/settings">
+        <span class="command-icon">⚙️</span>
+        <span class="command-name">/settings</span>
+        <span class="command-desc">Open settings</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<dialog id="media-form-dialog" class="media-form-dialog" aria-labelledby="media-form-title">
+  <form id="media-form" method="dialog">
+    <div class="media-form-heading">
+      <h2 id="media-form-title">Add a title</h2>
+      <button class="media-form-close" type="button" id="media-form-close" aria-label="Close">×</button>
+    </div>
+    <label>Title<input id="media-title" name="title" maxlength="250" required /></label>
+    <div class="media-form-row">
+      <label>Type<select id="media-type" name="type"><option>Anime</option><option>Movies</option><option>TV</option><option>K-Drama</option><option>Manga</option><option>Manhwa</option><option>Light Novel</option><option>Visual Novel</option><option>Music</option><option>Figure</option><option>Character</option><option>Media</option></select></label>
+      <label>Episode / status<input id="media-episode" name="episode" maxlength="160" required value="Episode 1" /></label>
+    </div>
+    <div class="media-form-row">
+      <label>Watched (seconds)<input id="media-current-time" name="currentTime" type="number" min="0" max="86400" value="0" required /></label>
+      <label>Runtime (seconds)<input id="media-duration" name="duration" type="number" min="0" max="86400" value="0" required /></label>
+    </div>
+    <label>Watch link <span class="optional-label">(optional)</span><input id="media-url" name="url" type="url" maxlength="2048" placeholder="https://" /></label>
+    <div class="media-form-row">
+      <label>Library status<select id="media-status" name="status"><option>Plan to watch</option><option>Watching</option><option>Completed</option><option>Paused</option><option>Dropped</option></select></label>
+      <label>Your rating<select id="media-rating" name="rating"><option value="">Not rated</option><option value="10">10 · Masterpiece</option><option value="9">9 · Excellent</option><option value="8">8 · Great</option><option value="7">7 · Good</option><option value="6">6 · Fine</option><option value="5">5 · Average</option><option value="4">4 · Below average</option><option value="3">3 · Poor</option><option value="2">2 · Bad</option><option value="1">1 · Awful</option><option value="0">0</option></select></label>
+    </div>
+    <label>Genres <span class="optional-label">(comma separated)</span><input id="media-genres" maxlength="400" placeholder="Drama, Sci-Fi" /></label>
+    <div class="media-form-row"><label>Release year<input id="media-year" type="number" min="1888" max="2200" /></label><label>Format<input id="media-format" maxlength="60" placeholder="Movie, TV series" /></label></div>
+    <label>Synopsis <textarea id="media-synopsis" maxlength="1600" rows="3"></textarea></label>
+    <label>Notes <textarea id="media-notes" maxlength="1000" rows="2" placeholder="What did you think?"></textarea></label>
+    <label class="media-favorite"><input id="media-favorite" type="checkbox" /> Favorite</label>
+    <p id="media-form-error" class="media-form-error" role="alert" aria-live="polite"></p>
+    <div class="media-form-actions">
+      <button type="button" class="media-form-cancel" id="media-form-cancel">Cancel</button>
+      <button type="submit" class="media-form-submit" id="media-form-submit">Save title</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Media details">
+  <div class="modal-content">
+    <button id="close-modal" type="button" aria-label="Close details">✖</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- AVATAR SELECTION MODAL -->
+<dialog id="avatar-dialog" class="avatar-dialog" aria-labelledby="avatar-modal-title">
+  <div class="avatar-modal-content">
+    <div class="avatar-modal-header">
+      <div>
+        <h2 id="avatar-modal-title">Choose Your Character Profile</h2>
+        <p class="avatar-modal-subtitle">Pick an iconic character from Peaky Blinders, Oppenheimer, anime, or K-dramas.</p>
+      </div>
+      <button class="avatar-modal-close" type="button" id="avatar-modal-close" aria-label="Close">×</button>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="avatar-categories" id="avatar-categories" role="tablist">
+      <!-- Generated dynamically -->
+    </div>
+
+    <!-- Search / Filter -->
+    <div class="avatar-search-row">
+      <input type="search" id="avatar-search" aria-label="Search avatar characters" placeholder="Search characters or franchises (e.g. Shelby, Oppenheimer, Frieren)..." />
+    </div>
+
+    <!-- Grid of Characters -->
+    <div class="avatar-grid" id="avatar-grid">
+      <!-- Generated dynamically -->
+    </div>
+    <p class="avatar-picker-status" id="avatar-picker-status" role="status" aria-live="polite"></p>
+
+    <!-- Active Preview & Confirmation Footer -->
+    <div class="avatar-modal-footer">
+      <div class="avatar-selected-preview" id="avatar-selected-preview">
+        <div class="avatar-preview-icon" id="avatar-preview-icon"></div>
+        <div class="avatar-preview-info">
+          <h4 id="avatar-preview-name">Select a Character</h4>
+          <span class="avatar-preview-title" id="avatar-preview-title">Franchise</span>
+          <p class="avatar-preview-quote" id="avatar-preview-quote">"Quote"</p>
+        </div>
+      </div>
+      <div class="avatar-modal-actions">
+        <button type="button" class="avatar-btn-cancel" id="avatar-modal-cancel">Cancel</button>
+        <button type="button" class="avatar-btn-confirm" id="avatar-modal-confirm" disabled>Save Profile Avatar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

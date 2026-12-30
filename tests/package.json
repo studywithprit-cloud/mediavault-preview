@@ -1,0 +1,5 @@
+{
+  "name": "mediavault-sync-tests",
+  "private": true,
+  "devDependencies": { "@electric-sql/pglite": "0.3.14" }
+}

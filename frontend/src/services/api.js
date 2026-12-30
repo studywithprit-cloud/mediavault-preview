@@ -1,0 +1,213 @@
+import config from "../config";
+
+export const getToken = () => {
+  try {
+    return localStorage.getItem("token");
+  } catch {
+    return null;
+  }
+};
+
+export const getUser = () => {
+  try {
+    const user = localStorage.getItem("user");
+    return user ? JSON.parse(user) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const authHeaders = () => {
+
+  const token = getToken();
+
+  if (!token) {
+    return {};
+  }
+
+  return {
+    Authorization:
+      `Bearer ${token}`
+  };
+
+};
+
+export const saveAuth = (data) => {
+  try {
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify({
+      _id: data._id,
+      username: data.username,
+      email: data.email,
+      avatar: data.avatar || ""
+    }));
+  } catch {
+    logout();
+    throw new Error("Sign-in worked, but this browser could not save the session. Enable site storage and try again.");
+  }
+};
+
+export async function updateUserAvatar(avatar) {
+  const token = getToken();
+  if (!token) throw new Error("Please sign in to update your avatar.");
+  const response = await fetchWithAuth(`${config.API_URL}/api/auth/avatar`, {
+    method: "PATCH",
+    body: JSON.stringify({ avatar })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || "Failed to update avatar.");
+
+  const currentUser = getUser() || {};
+  currentUser.avatar = avatar;
+  try {
+    localStorage.setItem("user", JSON.stringify(currentUser));
+  } catch {}
+  window.dispatchEvent(new CustomEvent("mediavault:avatar-changed", { detail: { avatar } }));
+  return data.user;
+}
+
+export const logout = () => {
+  try {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+  } catch {
+    // The current page still redirects on logout when storage is restricted.
+  }
+
+};
+
+export const requireAuth = () => {
+
+  if (!getToken()) {
+    window.location.href =
+      "/login.html";
+    return false;
+  }
+
+  return true;
+
+};
+
+export { fetchWithRetry } from "./retry.js";
+import { fetchWithRetry } from "./retry.js";
+
+export async function fetchWithAuth(url, options = {}) {
+  const headers = new Headers(options.headers || {});
+  if (options.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  const auth = authHeaders();
+  if (auth.Authorization) headers.set("Authorization", auth.Authorization);
+
+  let response;
+  try {
+    response = await fetchWithRetry(url, { ...options, headers });
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
+    throw new Error("Could not confirm the request. Refresh before trying again.");
+
+  }
+
+  if (response.status === 401) {
+    if (auth.Authorization && authHeaders().Authorization === auth.Authorization) {
+      logout();
+      window.location.href = "/#home";
+      throw new Error("Your session expired. Your public preview is still available from Home.");
+    }
+  }
+
+  return response;
+}
+
+import { renderAvatarSvg } from "./avatars.js";
+
+export function renderUserAvatars() {
+  const user = getUser();
+  const avatarId = user?.avatar || "thomas-shelby";
+  const svg = renderAvatarSvg(avatarId);
+
+  document.querySelectorAll(".nav-avatar, .profile-avatar-img, #profile-avatar-display, .stats-user-avatar").forEach((el) => {
+    el.innerHTML = svg;
+  });
+}
+
+export function initNavAuth() {
+  const user = getUser();
+  const userElements = document.querySelectorAll(".nav-user, #profile-user");
+  const logoutBtn = document.getElementById("logout-btn");
+  const loginLink = document.getElementById("login-link");
+  const registerLink = document.getElementById("register-link");
+
+  if (user) {
+    userElements.forEach((element) => {
+      element.textContent = user.username;
+    });
+  }
+
+  const signedIn = Boolean(getToken());
+  if (loginLink) loginLink.hidden = signedIn;
+  if (registerLink) registerLink.hidden = signedIn;
+  if (logoutBtn) logoutBtn.hidden = !signedIn;
+  userElements.forEach((element) => { element.hidden = !user; });
+
+  renderUserAvatars();
+  window.addEventListener("mediavault:avatar-changed", () => {
+    renderUserAvatars();
+  });
+
+  if (logoutBtn) {
+
+    logoutBtn.addEventListener(
+      "click",
+      (e) => {
+
+        e.preventDefault();
+
+        logout();
+
+        window.location.href = "/#home";
+
+      }
+    );
+
+  }
+
+}
+
+export async function loginUser(email, password) {
+  let response;
+  try {
+    response = await fetchWithRetry(`${config.API_URL}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+  } catch {
+    throw new Error("The sign-in service is unavailable right now. You can still browse the public preview from Home.");
+  }
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || "Login failed");
+  }
+  if (!data.token) throw new Error("The server did not return a sign-in token.");
+  return data;
+}
+
+export async function registerUser(username, email, password) {
+  let response;
+  try {
+    response = await fetchWithRetry(`${config.API_URL}/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, email, password })
+    });
+  } catch {
+    throw new Error("The sign-up service is unavailable right now. You can still browse the public preview from Home.");
+  }
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || "Registration failed");
+  }
+  if (!data.token) throw new Error("The server did not return a sign-in token.");
+  return data;
+}
